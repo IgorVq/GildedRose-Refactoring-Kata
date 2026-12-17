@@ -9,3 +9,6 @@ vendor
 venv
 **/DS_Store/*
 **/.DS_Store/*
+
+# Résumé personnel du cours, à ne pas publier
+.claude/skills/refacto-solid/references/cours.md
