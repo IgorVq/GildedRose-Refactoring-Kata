@@ -102,3 +102,36 @@ describe('Backstage passes', () => {
     expect(item.quality).toBe(50);
   });
 });
+
+describe('Conjured', () => {
+  it('perd 2 en qualité chaque jour', () => {
+    const item = updateOnce('Conjured Mana Cake', 10, 20);
+
+    expect(item.sellIn).toBe(9);
+    expect(item.quality).toBe(18);
+  });
+
+  it.each([
+    { sellIn: 1, expected: 18 },
+    { sellIn: 0, expected: 16 },
+  ])('à $sellIn jours, la qualité passe de 20 à $expected', ({ sellIn, expected }) => {
+    const item = updateOnce('Conjured Mana Cake', sellIn, 20);
+
+    expect(item.quality).toBe(expected);
+  });
+
+  it.each([
+    { sellIn: 10, quality: 1 },
+    { sellIn: 0, quality: 3 },
+  ])('ne descend jamais sous 0 (sellIn $sellIn, qualité $quality)', ({ sellIn, quality }) => {
+    const item = updateOnce('Conjured Mana Cake', sellIn, quality);
+
+    expect(item.quality).toBe(0);
+  });
+
+  it('concerne tous les objets dont le nom commence par « Conjured »', () => {
+    const item = updateOnce('Conjured Sword', 10, 20);
+
+    expect(item.quality).toBe(18);
+  });
+});

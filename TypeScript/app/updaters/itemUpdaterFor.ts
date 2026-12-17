@@ -15,6 +15,7 @@ const rules: UpdaterRule[] = [
   { matches: (name) => name === 'Aged Brie', updater: new AgingUpdater() },
   { matches: (name) => name === 'Sulfuras, Hand of Ragnaros', updater: new LegendaryUpdater() },
   { matches: (name) => name === 'Backstage passes to a TAFKAL80ETC concert', updater: new BackstagePassUpdater() },
+  { matches: (name) => name.startsWith('Conjured'), updater: new DegradingUpdater(2) },
 ];
 
 // Un nom inconnu est un objet normal.
